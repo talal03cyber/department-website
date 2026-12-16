@@ -299,3 +299,36 @@ document.body.appendChild(btn);
   }
   animate();
 })();
+(function () {
+  const typer = document.querySelector('.typing');
+  if (!typer) return;
+
+  // blinking cursor
+  const style = document.createElement('style');
+  style.textContent = `
+    .typing::after { content: '|'; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+  `;
+  document.head.appendChild(style);
+
+  const words = (typer.dataset.words || '').split('|').filter(Boolean);
+  if (!words.length) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    typer.textContent = words[0];
+    return;
+  }
+
+  let w = 0, c = 0, deleting = false;
+
+  (function tick() {
+    const word = words[w];
+    c += deleting ? -1 : 1;
+    typer.textContent = word.slice(0, c);
+
+    let delay = deleting ? 45 : 90;
+    if (!deleting && c === word.length) { deleting = true; delay = 1400; }
+    else if (deleting && c === 0) { deleting = false; w = (w + 1) % words.length; delay = 400; }
+    setTimeout(tick, delay);
+  })();
+})();
