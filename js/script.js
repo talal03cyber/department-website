@@ -271,6 +271,31 @@ document.body.appendChild(btn);
     });
 
     requestAnimationFrame(animate);
+   (function () {
+  const secret = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'];
+  let pos = 0;
+
+  document.addEventListener('keydown', (e) => {
+    pos = e.key === secret[pos] ? pos + 1 : (e.key === secret[0] ? 1 : 0);
+    if (pos === secret.length) { pos = 0; confetti(); }
+  });
+
+  function confetti() {
+    for (let i = 0; i < 60; i++) {
+      const c = document.createElement('div');
+      c.textContent = ['🎉', '✨', '💻', '🎓'][i % 4];
+      c.style.cssText = `position:fixed;top:-30px;left:${Math.random() * 100}vw;
+        font-size:${16 + Math.random() * 20}px;z-index:10000;pointer-events:none;
+        transition:transform ${2 + Math.random() * 2}s linear,opacity 3.5s;`;
+      document.body.appendChild(c);
+      setTimeout(() => {
+        c.style.transform = `translateY(110vh) rotate(${Math.random() * 720}deg)`;
+        c.style.opacity = 0;
+      }, 50);
+      setTimeout(() => c.remove(), 4500);
+    }
+  }
+})();
   }
   animate();
 })();
