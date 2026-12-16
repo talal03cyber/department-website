@@ -1,4 +1,4 @@
-// Dark mode button, works on every page
+ // Dark mode button, works on every page
 var btn = document.createElement("button");
 btn.type = "button";
 btn.className = "theme-btn";
@@ -131,8 +131,9 @@ document.body.appendChild(btn);
   programs     list our programs
   faculty      go to faculty page
   contact      go to contact page
-  goto <page>  home, about, faculty, programs, contact
-  theme <x>    dark or light
+  goto faculty (or home, about, programs, contact)
+  theme dark   switch to dark mode
+  theme light  switch to light mode
   matrix       enter the matrix
   whoami       who are you?
   date         current date and time
@@ -153,7 +154,7 @@ document.body.appendChild(btn);
       else print('Usage: theme dark | theme light', 'err');
     },
     matrix() { print('Wake up...'); matrix(); },
-    whoami() { print('A curious visitor with great taste in websites.'); },
+    whoami() { print('A curious visitor looking for admission in the Department of Computer Science.'); },
     date() { print(new Date().toString()); },
     clear() { out.innerHTML = ''; },
     exit() { toggleTerminal(false); }
@@ -170,7 +171,7 @@ document.body.appendChild(btn);
       history.push(raw);
       hIndex = history.length;
       print('$ ' + raw, 'cmd');
-      const [name, arg] = raw.toLowerCase().split(/\s+/);
+      const [name, arg] = raw.toLowerCase().replace(/[<>]/g, '').split(/\s+/);
       if (commands[name]) commands[name](arg);
       else print('Command not found: ' + name + '. Type "help".', 'err');
     } else if (e.key === 'ArrowUp' && hIndex > 0) {
